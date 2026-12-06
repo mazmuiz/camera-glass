@@ -12,8 +12,15 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
-    - name: Unzip Project
-      run: unzip camera-glass.zip
+    - name: Unzip and Move Files
+      run: |
+        unzip camera-glass.zip -d temp_extract
+        if [ $(ls -A temp_extract | wc -l) -eq 1 ] && [ -d temp_extract/*/ ]; then
+          mv temp_extract/*/* .
+        else
+          mv temp_extract/* .
+        fi
+        rm -rf temp_extract
 
     - name: Set up JDK 17
       uses: actions/setup-java@v4
