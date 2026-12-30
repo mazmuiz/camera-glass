@@ -14,7 +14,7 @@ jobs:
 
     - name: Unzip and Move Files
       run: |
-        unzip camera-glass.zip -d temp_extract
+        unzip TemplateViralStudio_GitHub_Ready.zip -d temp_extract
         if [ $(ls -A temp_extract | wc -l) -eq 1 ] && [ -d temp_extract/*/ ]; then
           mv temp_extract/*/* .
         else
